@@ -12,6 +12,17 @@
       --navy: #1b2a4a;
       --line: #e5e8ec;
       --surface: #f7f8fa;
+      --header-bg: rgba(255, 255, 255, 0.85);
+    }
+    /* 다크 모드 */
+    [data-theme="dark"] {
+      --bg: #11141a;
+      --ink: #eceef2;
+      --ink-soft: #9aa3b2;
+      --navy: #8fb0ff;
+      --line: #2a303b;
+      --surface: #1a1f28;
+      --header-bg: rgba(17, 20, 26, 0.85);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: 80px; }
@@ -23,6 +34,7 @@
       line-height: 1.7;
       font-size: 16px;
       -webkit-font-smoothing: antialiased;
+      transition: background .2s, color .2s;
     }
     a { color: inherit; }
     :focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; border-radius: 4px; }
@@ -30,7 +42,7 @@
     /* 헤더 */
     header {
       position: sticky; top: 0; z-index: 10;
-      background: rgba(255, 255, 255, 0.85);
+      background: var(--header-bg);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
     }
@@ -48,6 +60,15 @@
     nav a.btn-nav {
       background: none; border: none;
     }
+    /* 테마 토글 버튼 */
+    .theme-toggle {
+      flex: none; cursor: pointer; font-size: 18px; line-height: 1;
+      width: 38px; height: 38px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: border-color .15s, background .15s;
+    }
+    .theme-toggle:hover { border-color: var(--ink); background: var(--surface); }
 
     main { max-width: 880px; margin: 0 auto; padding: 0 24px; }
 
@@ -71,6 +92,8 @@
     .btn:hover { border-color: var(--ink); }
     .btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
     .btn.primary:hover { background: #142036; }
+    [data-theme="dark"] .btn.primary { color: #11141a; }
+    [data-theme="dark"] .btn.primary:hover { background: #a9c3ff; }
 
     /* 프로필 카드 */
     .idcard {
@@ -158,6 +181,20 @@
     .milestone li.doing .status { color: var(--navy); background: var(--surface); border-color: #c7cedb; }
     .milestone li.todo .status { color: var(--ink-soft); background: var(--bg); border-color: var(--line); }
     .milestone li.done .task { text-decoration: line-through; text-decoration-color: #9bb8a6; }
+    .milestone li .task { flex: 1; }
+    /* 목표별 좋아요 버튼 */
+    .like-btn {
+      flex: none; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      font-family: inherit; font-size: 13px; font-weight: 600; color: var(--ink-soft);
+      padding: 2px 10px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--bg);
+      transition: border-color .15s, background .15s, color .15s;
+    }
+    .like-btn:hover { border-color: var(--navy); color: var(--navy); }
+    .like-btn .heart { font-size: 13px; line-height: 1; }
+    .like-btn.liked { color: #d64562; border-color: #f3c6cf; background: #fdeef1; }
+    [data-theme="dark"] .like-btn.liked { color: #ff8099; border-color: #5a2c38; background: #2a1a20; }
+    .like-btn .count { min-width: 8px; text-align: left; }
     .block-title { font-size: 18px; font-weight: 700; margin-bottom: 18px; letter-spacing: -0.01em; }
 
     /* 방명록 */
@@ -222,6 +259,8 @@
         <a href="#projects">작업물</a>
         <a href="#guestbook">방명록</a>
         <a href="https://github.com/bani0423" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-toggle" id="theme-toggle" type="button"
+                aria-label="밝은/어두운 테마 전환" title="테마 전환">🌙</button>
       </nav>
     </div>
   </header>
@@ -302,27 +341,27 @@
           <span class="when">1학년 (지금)</span>
           <h3>기본기와 습관 만들기</h3>
           <ul>
-            <li class="done"><span class="status">완료</span><span class="task">HTML/CSS로 내 사이트 완성하고 꾸준히 업데이트하기</span></li>
-            <li class="doing"><span class="status">진행 중</span><span class="task">SQL 기초 문법 익히고 간단한 데이터 조회 연습하기</span></li>
-            <li class="todo"><span class="status">예정</span><span class="task">관심 있는 서비스를 직접 분석해 짧은 글로 기록해보기</span></li>
+            <li class="done"><span class="status">완료</span><span class="task">HTML/CSS로 내 사이트 완성하고 꾸준히 업데이트하기</span><button class="like-btn" type="button" data-like="g1-1" aria-label="좋아요"><span class="heart">🤍</span><span class="count">0</span></button></li>
+            <li class="doing"><span class="status">진행 중</span><span class="task">SQL 기초 문법 익히고 간단한 데이터 조회 연습하기</span><button class="like-btn" type="button" data-like="g1-2" aria-label="좋아요"><span class="heart">🤍</span><span class="count">0</span></button></li>
+            <li class="todo"><span class="status">예정</span><span class="task">관심 있는 서비스를 직접 분석해 짧은 글로 기록해보기</span><button class="like-btn" type="button" data-like="g1-3" aria-label="좋아요"><span class="heart">🤍</span><span class="count">0</span></button></li>
           </ul>
         </div>
         <div class="milestone">
           <span class="when">2~3학년</span>
           <h3>작업물로 증명하기</h3>
           <ul>
-            <li class="todo"><span class="status">예정</span><span class="task">Python·Tableau로 실제 데이터 분석 프로젝트 1~2개 완성하기</span></li>
-            <li class="todo"><span class="status">예정</span><span class="task">교내 공모전이나 팀 프로젝트에서 기획·분석 역할 맡아보기</span></li>
-            <li class="todo"><span class="status">예정</span><span class="task">마케팅·데이터 관련 대외활동이나 인턴 경험 쌓기</span></li>
+            <li class="todo"><span class="status">예정</span><span class="task">Python·Tableau로 실제 데이터 분석 프로젝트 1~2개 완성하기</span><button class="like-btn" type="button" data-like="g2-1" aria-label="좋아요"><span class="heart">🤍</span><span class="count">0</span></button></li>
+            <li class="todo"><span class="status">예정</span><span class="task">교내 공모전이나 팀 프로젝트에서 기획·분석 역할 맡아보기</span><button class="like-btn" type="button" data-like="g2-2" aria-label="좋아요"><span class="heart">🤍</span><span class="count">0</span></button></li>
+            <li class="todo"><span class="status">예정</span><span class="task">마케팅·데이터 관련 대외활동이나 인턴 경험 쌓기</span><button class="like-btn" type="button" data-like="g2-3" aria-label="좋아요"><span class="heart">🤍</span><span class="count">0</span></button></li>
           </ul>
         </div>
         <div class="milestone">
           <span class="when">장기 목표</span>
           <h3>데이터로 서비스를 만드는 사람</h3>
           <ul>
-            <li class="todo"><span class="status">예정</span><span class="task">데이터 분석과 서비스 기획을 아우르는 역량 갖추기</span></li>
-            <li class="todo"><span class="status">예정</span><span class="task">데이터를 근거로 더 나은 의사결정을 돕는 일 하기</span></li>
-            <li class="todo"><span class="status">예정</span><span class="task">배운 것을 정리해 나누는 사람 되기</span></li>
+            <li class="todo"><span class="status">예정</span><span class="task">데이터 분석과 서비스 기획을 아우르는 역량 갖추기</span><button class="like-btn" type="button" data-like="g3-1" aria-label="좋아요"><span class="heart">🤍</span><span class="count">0</span></button></li>
+            <li class="todo"><span class="status">예정</span><span class="task">데이터를 근거로 더 나은 의사결정을 돕는 일 하기</span><button class="like-btn" type="button" data-like="g3-2" aria-label="좋아요"><span class="heart">🤍</span><span class="count">0</span></button></li>
+            <li class="todo"><span class="status">예정</span><span class="task">배운 것을 정리해 나누는 사람 되기</span><button class="like-btn" type="button" data-like="g3-3" aria-label="좋아요"><span class="heart">🤍</span><span class="count">0</span></button></li>
           </ul>
         </div>
       </div>
@@ -369,6 +408,79 @@
   <footer>
     <p>© 2026 박은서. All rights reserved.</p>
   </footer>
+
+  <!-- 테마 전환 & 목표 좋아요 -->
+  <script>
+    (function () {
+      // ===== 테마(다크/화이트) 전환 =====
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById("theme-toggle");
+      const THEME_KEY = "theme";
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          root.setAttribute("data-theme", "dark");
+          toggleBtn.textContent = "☀️";
+          toggleBtn.title = "밝은 테마로 전환";
+        } else {
+          root.removeAttribute("data-theme");
+          toggleBtn.textContent = "🌙";
+          toggleBtn.title = "어두운 테마로 전환";
+        }
+      }
+
+      // 저장된 설정 → 없으면 시스템 환경설정 따름
+      let saved = null;
+      try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+      const prefersDark = window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyTheme(saved || (prefersDark ? "dark" : "light"));
+
+      toggleBtn.addEventListener("click", function () {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        const next = isDark ? "light" : "dark";
+        applyTheme(next);
+        try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      });
+
+      // ===== 단계별 목표 좋아요 =====
+      const LIKE_KEY = "goalLikes";
+      let likes = {};
+      try { likes = JSON.parse(localStorage.getItem(LIKE_KEY)) || {}; } catch (e) { likes = {}; }
+
+      function saveLikes() {
+        try { localStorage.setItem(LIKE_KEY, JSON.stringify(likes)); } catch (e) {}
+      }
+
+      document.querySelectorAll(".like-btn").forEach(function (btn) {
+        const id = btn.getAttribute("data-like");
+        const countEl = btn.querySelector(".count");
+        const heartEl = btn.querySelector(".heart");
+        const state = likes[id] || { count: 0, liked: false };
+
+        function render() {
+          countEl.textContent = state.count;
+          btn.classList.toggle("liked", state.liked);
+          heartEl.textContent = state.liked ? "❤️" : "🤍";
+          btn.setAttribute("aria-pressed", String(state.liked));
+        }
+        render();
+
+        btn.addEventListener("click", function () {
+          if (state.liked) {
+            state.liked = false;
+            state.count = Math.max(0, state.count - 1);
+          } else {
+            state.liked = true;
+            state.count += 1;
+          }
+          likes[id] = state;
+          saveLikes();
+          render();
+        });
+      });
+    })();
+  </script>
 
   <!-- Supabase 방명록 -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
