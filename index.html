@@ -142,12 +142,22 @@
       padding: 2px 10px; border-radius: 999px; margin-bottom: 8px;
     }
     .milestone h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.01em; }
-    .milestone ul { list-style: none; display: grid; gap: 4px; }
-    .milestone li { color: var(--ink-soft); font-size: 15px; padding-left: 16px; position: relative; }
-    .milestone li::before {
-      content: ""; position: absolute; left: 0; top: 11px;
-      width: 5px; height: 5px; border-radius: 50%; background: #aeb4bd;
+    .milestone ul { list-style: none; display: grid; gap: 8px; }
+    .milestone li {
+      color: var(--ink-soft); font-size: 15px; position: relative;
+      display: flex; align-items: flex-start; gap: 8px;
     }
+    /* 달성 여부 배지 */
+    .milestone li .status {
+      flex: none; margin-top: 1px; font-size: 12px; font-weight: 600;
+      line-height: 18px; padding: 0 8px; border-radius: 999px;
+      border: 1px solid var(--line); white-space: nowrap;
+    }
+    .milestone li.done { color: var(--ink); }
+    .milestone li.done .status { color: #1a7f4b; background: #e8f6ee; border-color: #bfe6cf; }
+    .milestone li.doing .status { color: var(--navy); background: var(--surface); border-color: #c7cedb; }
+    .milestone li.todo .status { color: var(--ink-soft); background: var(--bg); border-color: var(--line); }
+    .milestone li.done .task { text-decoration: line-through; text-decoration-color: #9bb8a6; }
     .block-title { font-size: 18px; font-weight: 700; margin-bottom: 18px; letter-spacing: -0.01em; }
 
     /* 방명록 */
@@ -292,27 +302,27 @@
           <span class="when">1학년 (지금)</span>
           <h3>기본기와 습관 만들기</h3>
           <ul>
-            <li>HTML/CSS로 내 사이트 완성하고 꾸준히 업데이트하기</li>
-            <li>SQL 기초 문법 익히고 간단한 데이터 조회 연습하기</li>
-            <li>관심 있는 서비스를 직접 분석해 짧은 글로 기록해보기</li>
+            <li class="done"><span class="status">완료</span><span class="task">HTML/CSS로 내 사이트 완성하고 꾸준히 업데이트하기</span></li>
+            <li class="doing"><span class="status">진행 중</span><span class="task">SQL 기초 문법 익히고 간단한 데이터 조회 연습하기</span></li>
+            <li class="todo"><span class="status">예정</span><span class="task">관심 있는 서비스를 직접 분석해 짧은 글로 기록해보기</span></li>
           </ul>
         </div>
         <div class="milestone">
           <span class="when">2~3학년</span>
           <h3>작업물로 증명하기</h3>
           <ul>
-            <li>Python·Tableau로 실제 데이터 분석 프로젝트 1~2개 완성하기</li>
-            <li>교내 공모전이나 팀 프로젝트에서 기획·분석 역할 맡아보기</li>
-            <li>마케팅·데이터 관련 대외활동이나 인턴 경험 쌓기</li>
+            <li class="todo"><span class="status">예정</span><span class="task">Python·Tableau로 실제 데이터 분석 프로젝트 1~2개 완성하기</span></li>
+            <li class="todo"><span class="status">예정</span><span class="task">교내 공모전이나 팀 프로젝트에서 기획·분석 역할 맡아보기</span></li>
+            <li class="todo"><span class="status">예정</span><span class="task">마케팅·데이터 관련 대외활동이나 인턴 경험 쌓기</span></li>
           </ul>
         </div>
         <div class="milestone">
           <span class="when">장기 목표</span>
           <h3>데이터로 서비스를 만드는 사람</h3>
           <ul>
-            <li>데이터 분석과 서비스 기획을 아우르는 역량 갖추기</li>
-            <li>데이터를 근거로 더 나은 의사결정을 돕는 일 하기</li>
-            <li>배운 것을 정리해 나누는 사람 되기</li>
+            <li class="todo"><span class="status">예정</span><span class="task">데이터 분석과 서비스 기획을 아우르는 역량 갖추기</span></li>
+            <li class="todo"><span class="status">예정</span><span class="task">데이터를 근거로 더 나은 의사결정을 돕는 일 하기</span></li>
+            <li class="todo"><span class="status">예정</span><span class="task">배운 것을 정리해 나누는 사람 되기</span></li>
           </ul>
         </div>
       </div>
