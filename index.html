@@ -62,13 +62,14 @@
     }
     /* 테마 토글 버튼 */
     .theme-toggle {
-      flex: none; cursor: pointer; font-size: 18px; line-height: 1;
-      width: 38px; height: 38px; border-radius: 8px;
-      border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+      flex: none; cursor: pointer; font-family: inherit;
+      font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap;
+      height: 38px; padding: 0 14px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink-soft);
       display: inline-flex; align-items: center; justify-content: center;
-      transition: border-color .15s, background .15s;
+      transition: border-color .15s, background .15s, color .15s;
     }
-    .theme-toggle:hover { border-color: var(--ink); background: var(--surface); }
+    .theme-toggle:hover { border-color: var(--ink); background: var(--surface); color: var(--ink); }
 
     main { max-width: 880px; margin: 0 auto; padding: 0 24px; }
 
@@ -260,7 +261,7 @@
         <a href="#guestbook">방명록</a>
         <a href="https://github.com/bani0423" target="_blank" rel="noopener">GitHub</a>
         <button class="theme-toggle" id="theme-toggle" type="button"
-                aria-label="밝은/어두운 테마 전환" title="테마 전환">🌙</button>
+                aria-label="밝은/어두운 테마 전환" title="테마 전환">다크 모드</button>
       </nav>
     </div>
   </header>
@@ -420,12 +421,14 @@
       function applyTheme(theme) {
         if (theme === "dark") {
           root.setAttribute("data-theme", "dark");
-          toggleBtn.textContent = "☀️";
-          toggleBtn.title = "밝은 테마로 전환";
+          // 다크 모드일 때는 누르면 화이트 모드로 전환됨을 글씨로 안내
+          toggleBtn.textContent = "화이트 모드";
+          toggleBtn.title = "화이트 모드로 전환";
         } else {
           root.removeAttribute("data-theme");
-          toggleBtn.textContent = "🌙";
-          toggleBtn.title = "어두운 테마로 전환";
+          // 화이트 모드일 때는 누르면 다크 모드로 전환됨을 글씨로 안내
+          toggleBtn.textContent = "다크 모드";
+          toggleBtn.title = "다크 모드로 전환";
         }
       }
 
