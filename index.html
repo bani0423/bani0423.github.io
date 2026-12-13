@@ -116,7 +116,16 @@
     .hero h1 {
       font-family: var(--font-display);
       font-size: clamp(36px, 5.5vw, 56px); font-weight: 500;
-      line-height: 1.12; letter-spacing: -0.01em; margin-bottom: 26px;
+      line-height: 1.14; letter-spacing: -0.01em; margin-bottom: 26px;
+    }
+    /* 이름 강조 */
+    .hero-name {
+      font-family: var(--font-display); font-weight: 600;
+      color: var(--navy);
+      background: linear-gradient(120deg, var(--navy), var(--accent));
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      padding-right: 2px;
     }
     .hero p { color: var(--ink-soft); margin-bottom: 15px; max-width: 32em; }
     .hero p strong { color: var(--ink); font-weight: 600; }
@@ -351,7 +360,7 @@
   <main>
     <section class="hero" id="about">
       <div>
-        <h1>안녕하세요, 박은서입니다</h1>
+        <h1>안녕하세요,<br><span class="hero-name">박은서</span>입니다</h1>
         <p>나만의 웹사이트 제작에 도전하고 있는 국민대학교 경영정보학과 1학년입니다.</p>
         <p>요즘은 <strong>GitHub</strong>로 HTML 웹사이트를 직접 만들고 배포하는 방법을 차근차근 배우고 있어요.</p>
         <p>관심 분야는 <strong>데이터 분석</strong>, <strong>마케팅</strong>, <strong>서비스 기획</strong>이에요. 데이터를 바탕으로 더 나은 서비스를 만드는 일에 흥미를 느끼고 있습니다.</p>
