@@ -4,6 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>박은서의 개인 웹사이트</title>
+  <meta name="description" content="국민대학교 경영정보학과 1학년 박은서의 개인 웹사이트. 데이터 분석·마케팅·서비스 기획 관심에서 출발해 키워나갈 역량과 단계별 목표를 정리했어요.">
+  <meta name="author" content="박은서">
+
+  <!-- 링크 공유용 미리보기 (Open Graph / Twitter) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="박은서의 개인 웹사이트">
+  <meta property="og:description" content="데이터 분석·마케팅·서비스 기획에 관심 있는 국민대 경영정보학과 1학년. 키워나갈 역량과 단계별 목표를 담았어요.">
+  <meta property="og:url" content="https://bani0423.github.io">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="박은서의 개인 웹사이트">
+  <meta name="twitter:description" content="데이터 분석·마케팅·서비스 기획에 관심 있는 국민대 경영정보학과 1학년. 키워나갈 역량과 단계별 목표를 담았어요.">
+
+  <!-- 파비콘 (이니셜 ㅂ을 SVG로 인라인 처리, 외부 파일 불필요) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2a4a'/%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='34' font-weight='700' fill='%23ffffff'%3E박%3C/text%3E%3C/svg%3E">
+
   <style>
     :root {
       --bg: #ffffff;
@@ -134,6 +150,21 @@
       font-weight: 600;
     }
     .note a:hover { text-decoration: underline; }
+    /* 작업물 상세: 문제→한 일→결과→배운 점 */
+    .note dl.breakdown { display: grid; gap: 10px; margin: 2px 0 4px; }
+    .note dl.breakdown div { display: grid; gap: 2px; }
+    .note dl.breakdown dt {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.02em;
+      color: var(--navy); text-transform: none;
+    }
+    .note dl.breakdown dd { font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
+    .note .tech {
+      display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin-top: 2px;
+    }
+    .note .tech li {
+      font-size: 12px; padding: 2px 9px; border-radius: 999px;
+      color: var(--ink-soft); background: var(--surface); border: 1px solid var(--line);
+    }
 
     /* 역량·목표 */
     .growth { padding-bottom: 96px; }
@@ -390,19 +421,52 @@
     </section>
 
     <section id="projects">
-      <h2 class="section-title">My Projects</h2>
-      <p class="section-sub">배우면서 하나씩 쌓아가는 중이에요.</p>
+      <h2 class="section-title">작업물</h2>
+      <p class="section-sub">아직 1학년이라 많진 않지만, 만든 과정과 배운 점을 중심으로 남겨요.</p>
 
       <div class="notes">
         <article class="note">
-          <h3>내 개인 사이트 만들기</h3>
-          <p>제 첫 번째 작업물이에요. HTML과 CSS를 직접 쓰고 GitHub Pages로 배포하면서, 디자인을 고르고 모바일 화면까지 맞춰봤어요. 만드는 과정에서 배운 것들을 이 사이트에 계속 업데이트할 예정입니다.</p>
-          <a href="#about">현재 보고 계신 페이지</a>
+          <h3>내 개인 웹사이트 만들기</h3>
+          <dl class="breakdown">
+            <div>
+              <dt>문제</dt>
+              <dd>나를 소개할 공간이 없었고, 웹이 어떻게 만들어지는지 직접 경험해보고 싶었어요.</dd>
+            </div>
+            <div>
+              <dt>내가 한 일</dt>
+              <dd>HTML/CSS로 레이아웃을 직접 작성하고 GitHub Pages로 배포했어요. 다크/화이트 테마 전환, 단계별 목표 달성 표시, 목표별 좋아요, Supabase 방명록을 붙였어요.</dd>
+            </div>
+            <div>
+              <dt>결과</dt>
+              <dd>모바일까지 대응되는 사이트를 공개 배포했고, 동기·짝 피드백을 받아 여러 차례 개선했어요.</dd>
+            </div>
+            <div>
+              <dt>배운 점</dt>
+              <dd>반응형·접근성(포커스, 모션 줄이기), 상태를 localStorage에 저장하는 법, 외부 서비스(Supabase) 연동과 장애 대응을 익혔어요.</dd>
+            </div>
+          </dl>
+          <ul class="tech">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li><li>Supabase</li>
+          </ul>
+          <a href="#about">지금 보고 계신 페이지</a>
         </article>
 
         <article class="note">
           <h3>앞으로 쌓아갈 작업물</h3>
-          <p>아직 1학년이라 보여드릴 작업물은 많지 않지만, 수업과 공부를 통해 배운 것들을 하나씩 작업물로 남겨갈 생각이에요. 데이터 분석, 마케팅, 서비스 기획 쪽으로 작은 것부터 차근차근 채워나갈게요!</p>
+          <dl class="breakdown">
+            <div>
+              <dt>방향</dt>
+              <dd>데이터 분석·마케팅·서비스 기획 쪽으로, 작은 것부터 작업물을 남겨갈 계획이에요.</dd>
+            </div>
+            <div>
+              <dt>다음 한 걸음</dt>
+              <dd>SQL·Python으로 공개 데이터를 분석해 짧은 글과 간단한 차트로 정리하는 걸 첫 작업물로 삼으려고 해요.</dd>
+            </div>
+            <div>
+              <dt>기록 방식</dt>
+              <dd>앞으로의 작업물도 문제 → 한 일 → 결과 → 배운 점 순서로 남길 거예요.</dd>
+            </div>
+          </dl>
           <a href="https://github.com/bani0423" target="_blank" rel="noopener">GitHub에서 지켜보기</a>
         </article>
       </div>
